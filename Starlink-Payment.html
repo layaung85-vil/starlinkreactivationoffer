@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starlink - Reactivation Payment</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #000014 0%, #0a0e27 50%, #000814 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.8), transparent),
+      radial-gradient(1px 1px at 60% 70%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1px 1px at 50% 50%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(2px 2px at 80% 10%, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1px 1px at 90% 60%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 33% 80%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(2px 2px at 15% 90%, rgba(255,255,255,0.4), transparent);
+    background-size: 200% 200%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 520px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 25px;
+    padding: 20px 0;
+  }
+
+  .logo-wrapper {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 15px;
+    background: radial-gradient(circle at 30% 30%, #1a1a2e, #000);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .logo-wrapper svg { width: 100px; height: 80px; }
+
+  .offer-title {
+    font-size: 22px;
+    font-weight: 500;
+    margin-top: 10px;
+    color: #fff;
+    letter-spacing: 0.5px;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 35px 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  .section-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #8b92a8;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  .form-group { margin-bottom: 18px; }
+
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    color: #a0a8c0;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 15px;
+    transition: all 0.2s;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  .form-group input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background: rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  }
+
+  .form-group input[readonly] {
+    background: rgba(59, 130, 246, 0.08);
+    border-color: rgba(59, 130, 246, 0.3);
+    color: #e0e7ff;
+  }
+
+  .form-row { display: flex; gap: 12px; }
+  .form-row .form-group { flex: 1; }
+
+  .amount-box {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.05));
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 10px;
+    padding: 18px;
+    margin: 25px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .amount-label {
+    font-size: 13px;
+    color: #a0a8c0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .amount-value {
+    font-size: 26px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 25px 0;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 10px;
+  }
+
+  .submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+  }
+
+  .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+  .status-box {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .status-box.processing {
+    display: block;
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+  }
+
+  .status-box.success {
+    display: block;
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+  }
+
+  .status-box.rejected {
+    display: block;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+
+  .spinner {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(251, 191, 36, 0.3);
+    border-top-color: #fbbf24;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 10px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .status-text {
+    font-size: 15px;
+    font-weight: 500;
+    margin-top: 8px;
+  }
+
+  .checkmark {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background: rgba(34, 197, 94, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+
+  /* Contact Provider Box */
+  .contact-box {
+    margin-top: 25px;
+    padding: 16px;
+    background: rgba(59, 130, 246, 0.06);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .contact-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #8b92a8;
+    margin-bottom: 8px;
+  }
+
+  .contact-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #60a5fa;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    word-break: break-all;
+  }
+
+  .contact-email:hover {
+    color: #93c5fd;
+    text-decoration: underline;
+  }
+
+  .contact-email svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .admin-toggle {
+    margin-top: 25px;
+    text-align: center;
+  }
+
+  .admin-toggle button {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #8b92a8;
+    padding: 8px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  /* Admin Panel */
+  .admin-panel {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 100;
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  .admin-panel.active { display: block; }
+
+  .admin-content {
+    max-width: 800px;
+    margin: 20px auto;
+    background: #0a0e27;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 25px;
+  }
+
+  .admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .admin-header h2 { font-size: 20px; }
+
+  .close-btn {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .request-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 12px;
+  }
+
+  .request-item h4 { color: #3b82f6; margin-bottom: 8px; font-size: 14px; }
+  .request-item p { font-size: 13px; margin: 4px 0; color: #c0c8e0; }
+
+  .action-btns { display: flex; gap: 10px; margin-top: 12px; }
+
+  .approve-btn, .reject-btn {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .approve-btn { background: #22c55e; }
+  .reject-btn { background: #ef4444; }
+
+  .no-requests { text-align: center; color: #8b92a8; padding: 30px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="logo-wrapper">
+      <!-- Starlink Logo SVG -->
+      <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 20 95 Q 100 20 190 30" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M 30 75 L 85 105" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M 85 75 L 30 105" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <text x="100" y="135" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="3">STARLINK</text>
+      </svg>
+    </div>
+    <div class="offer-title">Starlink Reactivation Offer</div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Account Information</div>
+
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="fullName" value="HEIN MIN SOE" readonly>
+    </div>
+
+    <div class="form-group">
+      <label>Device ID</label>
+      <input type="text" id="deviceId" value="31108aa1-0012791c-59493620" readonly>
+    </div>
+
+    <div class="form-group">
+      <label>Serial Number</label>
+      <input type="text" id="serialNumber" value="4PBA05092482MMG" readonly>
+    </div>
+
+    <div class="amount-box">
+      <span class="amount-label">Reactivate Offer Amount</span>
+      <span class="amount-value">JPY17,400</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-title">Payment Details</div>
+
+    <div class="form-group">
+      <label>Card Holder Name</label>
+      <input type="text" id="cardHolder" placeholder="Name on card">
+    </div>
+
+    <div class="form-group">
+      <label>Card Number</label>
+      <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Expire Date</label>
+        <input type="text" id="expireDate" placeholder="MM/YY" maxlength="5">
+      </div>
+      <div class="form-group">
+        <label>Security Key (CVV)</label>
+        <input type="password" id="securityKey" placeholder="•••" maxlength="4">
+      </div>
+    </div>
+
+    <button class="submit-btn" id="submitBtn" onclick="submitPayment()">Submit Payment</button>
+
+    <div class="status-box processing" id="processingStatus" style="display:none;">
+      <div class="spinner"></div>
+      <div class="status-text">Waiting Payment Processing...</div>
+      <div style="font-size: 12px; color: #fbbf24; margin-top: 8px;">Please wait while we verify your payment</div>
+    </div>
+
+    <div class="status-box success" id="successStatus" style="display:none;">
+      <div class="checkmark">?</div>
+      <div class="status-text" style="color:#22c55e;">Payment Successful!</div>
+      <div style="font-size: 13px; color: #86efac; margin-top: 8px;">Your Starlink service has been reactivated.</div>
+    </div>
+
+    <div class="status-box rejected" id="rejectedStatus" style="display:none;">
+      <div style="font-size: 40px;">?</div>
+      <div class="status-text" style="color:#ef4444;">Payment Rejected</div>
+      <div style="font-size: 13px; color: #fca5a5; margin-top: 8px;">Please contact support for assistance.</div>
+    </div>
+
+    <!-- Contact Service Provider Box -->
+    <div class="contact-box">
+      <div class="contact-label">Contact Service Provider</div>
+      <a href="mailto:newlifelynn4@gmail.com" class="contact-email">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m22 7-10 5L2 7"/>
+        </svg>
+        newlifelynn4@gmail.com
+      </a>
+    </div>
+  </div>
+
+  <div class="admin-toggle">
+    <button onclick="openAdmin()">Admin Panel</button>
+  </div>
+</div>
+
+<!-- Admin Panel -->
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-content">
+    <div class="admin-header">
+      <h2>??? Admin Payment Approval</h2>
+      <button class="close-btn" onclick="closeAdmin()">×</button>
+    </div>
+    <div id="requestsList"></div>
+  </div>
+</div>
+
+<script>
+  let currentTransactionId = null;
+
+  document.getElementById('cardNumber').addEventListener('input', function(e) {
+    let v = e.target.value.replace(/\s/g, '').replace(/\D/g, '');
+    e.target.value = v.replace(/(.{4})/g, '$1 ').trim();
+  });
+
+  document.getElementById('expireDate').addEventListener('input', function(e) {
+    let v = e.target.value.replace(/\D/g, '');
+    if (v.length >= 2) v = v.substring(0,2) + '/' + v.substring(2,4);
+    e.target.value = v;
+  });
+
+  function submitPayment() {
+    const data = {
+      fullName: document.getElementById('fullName').value,
+      deviceId: document.getElementById('deviceId').value,
+      serialNumber: document.getElementById('serialNumber').value,
+      cardHolder: document.getElementById('cardHolder').value,
+      cardNumber: document.getElementById('cardNumber').value,
+      expireDate: document.getElementById('expireDate').value,
+      timestamp: new Date().toLocaleString()
+    };
+
+    if (!data.cardHolder || !data.cardNumber || !data.expireDate) {
+      alert('Please fill in all payment fields.');
+      return;
+    }
+
+    currentTransactionId = 'TXN' + Date.now();
+    data.id = currentTransactionId;
+    data.status = 'pending';
+
+    let requests = JSON.parse(localStorage.getItem('starlink_requests') || '[]');
+    requests.push(data);
+    localStorage.setItem('starlink_requests', JSON.stringify(requests));
+
+    document.getElementById('submitBtn').disabled = true;
+    document.querySelectorAll('input').forEach(i => i.disabled = true);
+    document.getElementById('processingStatus').style.display = 'block';
+
+    startPolling();
+  }
+
+  function startPolling() {
+    const pollInterval = setInterval(() => {
+      const requests = JSON.parse(localStorage.getItem('starlink_requests') || '[]');
+      const tx = requests.find(r => r.id === currentTransactionId);
+
+      if (tx && tx.status === 'approved') {
+        clearInterval(pollInterval);
+        document.getElementById('processingStatus').style.display = 'none';
+        document.getElementById('successStatus').style.display = 'block';
+      } else if (tx && tx.status === 'rejected') {
+        clearInterval(pollInterval);
+        document.getElementById('processingStatus').style.display = 'none';
+        document.getElementById('rejectedStatus').style.display = 'block';
+      }
+    }, 1500);
+  }
+
+  function openAdmin() {
+    const pwd = prompt('Enter Admin Password:');
+    if (pwd === 'admin123') {
+      document.getElementById('adminPanel').classList.add('active');
+      renderRequests();
+    } else if (pwd !== null) {
+      alert('Incorrect password!');
+    }
+  }
+
+  function closeAdmin() {
+    document.getElementById('adminPanel').classList.remove('active');
+  }
+
+  function renderRequests() {
+    const requests = JSON.parse(localStorage.getItem('starlink_requests') || '[]');
+    const pending = requests.filter(r => r.status === 'pending');
+    const container = document.getElementById('requestsList');
+
+    if (pending.length === 0) {
+      container.innerHTML = '<div class="no-requests">No pending requests</div>';
+      return;
+    }
+
+    container.innerHTML = pending.map(r => `
+      <div class="request-item">
+        <h4>Transaction: ${r.id}</h4>
+        <p><strong>Name:</strong> ${r.fullName}</p>
+        <p><strong>Device ID:</strong> ${r.deviceId}</p>
+        <p><strong>Serial:</strong> ${r.serialNumber}</p>
+        <p><strong>Card Holder:</strong> ${r.cardHolder}</p>
+        <p><strong>Card:</strong> **** **** **** ${r.cardNumber.replace(/\s/g,'').slice(-4)}</p>
+        <p><strong>Amount:</strong> P5,900</p>
+        <p><strong>Time:</strong> ${r.timestamp}</p>
+        <div class="action-btns">
+          <button class="approve-btn" onclick="approveRequest('${r.id}')">? Approve</button>
+          <button class="reject-btn" onclick="rejectRequest('${r.id}')">? Reject</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function approveRequest(id) {
+    let requests = JSON.parse(localStorage.getItem('starlink_requests') || '[]');
+    requests = requests.map(r => r.id === id ? {...r, status: 'approved'} : r);
+    localStorage.setItem('starlink_requests', JSON.stringify(requests));
+    renderRequests();
+  }
+
+  function rejectRequest(id) {
+    let requests = JSON.parse(localStorage.getItem('starlink_requests') || '[]');
+    requests = requests.map(r => r.id === id ? {...r, status: 'rejected'} : r);
+    localStorage.setItem('starlink_requests', JSON.stringify(requests));
+    renderRequests();
+  }
+
+  window.addEventListener('load', () => {
+    const lastTxId = sessionStorage.getItem('lastTxId');
+    if (lastTxId) {
+      currentTransactionId = lastTxId;
+      document.getElementById('submitBtn').disabled = true;
+      document.querySelectorAll('input').forEach(i => i.disabled = true);
+
+      const requests = JSON.parse(localStorage.getItem('starlink_requests') || '[]');
+      const tx = requests.find(r => r.id === lastTxId);
+      if (tx && tx.status === 'pending') {
+        document.getElementById('processingStatus').style.display = 'block';
+        startPolling();
+      } else if (tx && tx.status === 'approved') {
+        document.getElementById('successStatus').style.display = 'block';
+      } else if (tx && tx.status === 'rejected') {
+        document.getElementById('rejectedStatus').style.display = 'block';
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
